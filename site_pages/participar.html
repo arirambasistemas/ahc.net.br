@@ -3,7 +3,7 @@
           <div class="section-head">
             <span class="eyebrow"><span class="eyebrow__n">06 //</span> Chegue junto</span>
             <h2 id="participe-titulo">Você pode ajudar a colocar essa ideia em movimento.</h2>
-            <p>Conte o que quer aprender e como pode contribuir. Registrar interesse é gratuito e não exige experiência.</p>
+            <p>Conte o que quer aprender e como pode contribuir. O cadastro é gratuito; não tem prova surpresa nem requisito de saber tudo.</p>
           </div>
           <div class="form-wrap">
             <!-- CONFIGURAÇÃO: o formulário envia JSON (POST) para o endereço em data-endpoint. Troque pelo seu backend; veja o README. -->
@@ -37,7 +37,7 @@
                 <div class="checks">
                   <label class="check"><input type="checkbox" name="areas" value="Eletrônica" aria-describedby="e-areas">Eletrônica</label><label class="check"><input type="checkbox" name="areas" value="MicroPython" aria-describedby="e-areas">MicroPython</label><label class="check"><input type="checkbox" name="areas" value="ESP32" aria-describedby="e-areas">ESP32</label><label class="check"><input type="checkbox" name="areas" value="Arduino" aria-describedby="e-areas">Arduino</label><label class="check"><input type="checkbox" name="areas" value="IoT" aria-describedby="e-areas">IoT</label><label class="check"><input type="checkbox" name="areas" value="Robótica" aria-describedby="e-areas">Robótica</label><label class="check"><input type="checkbox" name="areas" value="Reparo eletrônico" aria-describedby="e-areas">Reparo eletrônico</label><label class="check"><input type="checkbox" name="areas" value="Organização de eventos" aria-describedby="e-areas">Organização de eventos</label><label class="check"><input type="checkbox" name="areas" value="Documentação" aria-describedby="e-areas">Documentação</label><label class="check"><input type="checkbox" name="areas" value="Infraestrutura" aria-describedby="e-areas">Infraestrutura</label>
                 </div>
-                <span class="field__hint">Escolha uma ou mais. Você não precisa ter experiência para participar.</span><span class="field__error" id="e-areas" data-error-for="areas"></span>
+                <span class="field__hint">Escolha uma ou mais. Experiência prévia não é senha de acesso.</span><span class="field__error" id="e-areas" data-error-for="areas"></span>
               </fieldset>
               <div class="field">
                 <label class="field__label" for="f-tec">Tecnologias que deseja aprender</label><input class="input" id="f-tec" name="tecnologias" type="text" maxlength="200" placeholder="Ex.: MicroPython, MQTT, soldagem">
@@ -45,7 +45,7 @@
               <div class="field">
                 <label class="field__label" for="f-contrib">Como você gostaria de somar?</label>
                 <textarea class="textarea" id="f-contrib" name="contribuicao" maxlength="800" aria-describedby="h-contrib"></textarea>
-                <span class="field__hint" id="h-contrib">Pode ser como voluntário, doando componentes, propondo uma oficina ou aproximando uma escola ou espaço comunitário. Não inclua dados sensíveis.</span>
+                <span class="field__hint" id="h-contrib">Pode ser como voluntário, doando componentes, propondo uma oficina ou aproximando uma escola. Não inclua dados sensíveis — o campo não precisa saber tudo sobre você.</span>
               </div>
               <div class="field">
                   <label class="field__label" for="f-disp">Pode participar de encontros presenciais? <span class="req" aria-hidden="true">*</span></label>
@@ -73,8 +73,8 @@
         <div class="container">
           <div class="section-head">
             <span class="eyebrow">Escolas e espaços parceiros</span>
-            <h2 id="parcerias-titulo">Ajude a levar a bancada até a comunidade.</h2>
-            <p>Escolas públicas, educadores e espaços comunitários podem conversar com a gente sobre oficinas, locais para encontros e projetos feitos em conjunto.</p>
+            <h2 id="parcerias-titulo">Leve a bancada até sua escola.</h2>
+            <p>Instituições estaduais e privadas, educadores e espaços comunitários podem conversar com a gente sobre cursos, oficinas e projetos. Uma parceria é mais útil que outra reunião sobre parceria.</p>
           </div>
           <ul class="grid grid--4">
             <li class="partner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2"/></svg>Universidades</li>
@@ -94,7 +94,7 @@
           <div class="section-head">
             <span class="eyebrow"><span class="eyebrow__n">12 //</span> FAQ</span>
             <h2 id="faq-titulo">Perguntas frequentes</h2>
-            <p>Respostas que refletem a fase inicial do projeto.</p>
+            <p>Respostas diretas, sem vender uma sede que ainda não existe.</p>
           </div>
           <div class="faq">
             <details>
@@ -106,13 +106,13 @@
             <details>
               <summary>Preciso saber programar?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>Não. A proposta é aprender na prática, começando pelo que cada pessoa já sabe e construindo junto.</p>
+                <p>Não. Todo mundo começa sem saber — até o primeiro programa precisa ser escrito por alguém.</p>
               </div>
             </details>
             <details>
               <summary>Preciso ter equipamentos?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>Não. O objetivo dos kits itinerantes é levar ferramentas às atividades. A comunidade ainda está se formando e vai organizar os materiais com apoio de participantes e parceiros.</p>
+                <p>Não. Os kits itinerantes são a proposta para levar ferramentas às atividades; a comunidade está organizando essa parte. Hardware não brota na bancada, infelizmente.</p>
               </div>
             </details>
             <details>
@@ -124,7 +124,7 @@
             <details>
               <summary>A comunidade possui uma sede?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>Não temos sede fixa. A proposta é levar atividades e kits a escolas e espaços comunitários. Um espaço compartilhado pode ser uma etapa futura, sem data definida.</p>
+                <p>Ainda não. A ideia é levar atividades e kits até escolas e espaços comunitários. Uma sede compartilhada pode vir depois; o endereço fixo não é pré-requisito.</p>
               </div>
             </details>
             <details>
@@ -136,7 +136,7 @@
             <details>
               <summary>Como serão organizados os encontros?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>Estamos formando o grupo que vai organizar as primeiras atividades. Vamos considerar os interesses, a cidade e a disponibilidade de quem se cadastrar.</p>
+                <p>Estamos formando o grupo que organiza as primeiras atividades, considerando interesses, cidade e disponibilidade. Calendário inventado não faz oficina acontecer.</p>
               </div>
             </details>
             <details>
