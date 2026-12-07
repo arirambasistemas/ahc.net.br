@@ -1,0 +1,42 @@
+[
+  {
+    "q": "O que é o Açaí Hacker Club?",
+    "a": "Uma comunidade independente em formação, nascida em Belém (Pará), dedicada à cultura hacker, eletrônica, MicroPython, ESP32, Arduino, sistemas embarcados e hardware aberto na Amazônia."
+  },
+  {
+    "q": "Preciso conhecer eletrônica?",
+    "a": "Não. A comunidade acolhe pessoas iniciantes que desejam aprender do zero, desde conceitos básicos de tensão e corrente até os primeiros circuitos."
+  },
+  {
+    "q": "Preciso saber programar?",
+    "a": "Não. Nossas trilhas e experimentos partem de exemplos simples e guiados em MicroPython e Arduino, explicando cada passo."
+  },
+  {
+    "q": "Preciso possuir um ESP32 ou Arduino?",
+    "a": "Não necessariamente para começar. Você pode explorar o simulador demonstrativo no site, acompanhar a documentação e participar das discussões enquanto se prepara para adquirir ou compartilhar hardware."
+  },
+  {
+    "q": "Posso participar sendo iniciante?",
+    "a": "Sim. A curiosidade e a vontade de aprender e compartilhar conhecimento são os principais requisitos para participar."
+  },
+  {
+    "q": "Existe sede física?",
+    "a": "Ainda não. O Açaí Hacker Club encontra-se em fase de formação comunitária. A construção de um laboratório coletivo permanente faz parte da visão de longo prazo (Fase 04 do Roadmap)."
+  },
+  {
+    "q": "Existe mensalidade?",
+    "a": "Não. Atualmente não há mensalidades, cobranças ou associação formalizada. Qualquer modelo futuro de sustentabilidade será discutido coletivamente com transparência."
+  },
+  {
+    "q": "Como participar dos primeiros encontros?",
+    "a": "Entre em contato pelo e-mail contato@acaihackerclub.com.br ou pela página de contato para acompanhar os próximos encontros e atividades da comunidade."
+  },
+  {
+    "q": "Como compartilhar meus projetos?",
+    "a": "Você poderá enviar propostas e documentações de experimentos seguindo nosso modelo aberto de 15 seções, identificando autoria, licenças e compatibilidade de hardware."
+  },
+  {
+    "q": "Como ajudar a comunidade?",
+    "a": "Participando dos experimentos, revisando documentações técnicas, divulgando a iniciativa na Amazônia ou oferecendo apoio com espaços e equipamentos por meio da seção de Parcerias."
+  }
+]

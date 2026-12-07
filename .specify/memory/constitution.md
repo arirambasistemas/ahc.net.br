@@ -69,7 +69,7 @@ Paleta institucional inicial:
 - Laranja do pôr do sol: `#ED7753` | Verde açaizeiro: `#8EA65B`
 - Texto principal: `#F4E8D5` | Texto secundário: `#B6A8C9` | Bordas: `#394568`
 
-Tipografia preferencial: `Press Start 2P` (elementos especiais da marca), `Pixelify Sans` (chamadas institucionais), `IBM Plex Mono` (informações técnicas) e `Inter` (leitura contínua). Os elementos pixelizados NÃO DEVEM prejudicar a legibilidade. Mudanças na identidade visual DEVEM preservar a coerência com a marca e ser documentadas.
+Tipografia oficial: `Work Sans` como fonte principal em todo o site (títulos, navegação, chamadas institucionais, botões e leitura contínua) e `IBM Plex Mono` para blocos de código e terminais. Mudanças na identidade visual DEVEM preservar a coerência com a marca e ser documentadas.
 
 ### VII. Qualidade Educacional e Reprodutibilidade (NON-NEGOTIABLE)
 
@@ -211,4 +211,4 @@ Alterações constitucionais DEVEM possuir justificativa, ser registradas, ident
 
 Utiliza-se versionamento semântico: `MAJOR` (remoção ou redefinição incompatível de princípios e mudanças estruturais de governança), `MINOR` (novos princípios ou expansão material de requisitos) e `PATCH` (esclarecimentos, correções textuais e ajustes sem alteração de significado).
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
+**Version**: 1.0.1 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06

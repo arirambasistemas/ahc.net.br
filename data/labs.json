@@ -1,0 +1,62 @@
+[
+  {
+    "id": "01",
+    "slug": "eletronica-lab",
+    "title": "Eletrônica Lab",
+    "description": "Trilha temática proposta para componentes, circuitos, resistores, capacitores, multímetros, protoboards, soldagem e fundamentos de eletrônica.",
+    "technologies": ["Multímetro", "Protoboard", "Soldagem", "Circuitos"],
+    "illustration": "assets/illustrations/bancada.svg",
+    "illustration_alt": "Bancada eletrônica em pixel art",
+    "target_filter": "Eletrônica"
+  },
+  {
+    "id": "02",
+    "slug": "esp-lab",
+    "title": "ESP Lab",
+    "description": "Trilha temática proposta para ESP32, ESP8266, ESP32-C6, GPIO, sensores, displays, interfaces de comunicação e conectividade.",
+    "technologies": ["ESP32", "ESP32-C6", "ESP8266", "GPIO"],
+    "illustration": "assets/illustrations/esp32-c6-lab.svg",
+    "illustration_alt": "Placa ESP32-C6 em pixel art",
+    "target_filter": "ESP32"
+  },
+  {
+    "id": "03",
+    "slug": "micropython-lab",
+    "title": "MicroPython Lab",
+    "description": "Trilha temática proposta para Python aplicado ao hardware, programação embarcada, sensores, displays e integração com APIs.",
+    "technologies": ["MicroPython", "Python", "REPL", "Sensores"],
+    "illustration": "assets/illustrations/bancada.svg",
+    "illustration_alt": "Computador retrô executando MicroPython",
+    "target_filter": "MicroPython"
+  },
+  {
+    "id": "04",
+    "slug": "arduino-lab",
+    "title": "Arduino Lab",
+    "description": "Trilha temática proposta para microcontroladores, robótica, motores, atuadores e prototipagem.",
+    "technologies": ["Arduino", "C/C++", "Motores", "Atuadores"],
+    "illustration": "assets/illustrations/esp32-c6-lab.svg",
+    "illustration_alt": "Placa Arduino conectada a componentes",
+    "target_filter": "Arduino"
+  },
+  {
+    "id": "05",
+    "slug": "iot-lab",
+    "title": "IoT Lab",
+    "description": "Trilha temática proposta para Wi-Fi, Bluetooth, MQTT, HTTP, LoRa, Zigbee, Thread, automação e monitoramento remoto.",
+    "technologies": ["Wi-Fi", "MQTT", "HTTP", "LoRa"],
+    "illustration": "assets/illustrations/belem-sunset.svg",
+    "illustration_alt": "Rede de dispositivos conectados em contexto amazônico",
+    "target_filter": "IoT"
+  },
+  {
+    "id": "06",
+    "slug": "rehack-lab",
+    "title": "ReHack Lab",
+    "description": "Trilha temática proposta para reparo eletrônico, reaproveitamento de componentes, recuperação de equipamentos e direito de reparar.",
+    "technologies": ["Reparo", "Reaproveitamento", "Diagnóstico"],
+    "illustration": "assets/illustrations/bancada.svg",
+    "illustration_alt": "Ferramentas e equipamentos eletrônicos recuperados",
+    "target_filter": "Eletrônica"
+  }
+]

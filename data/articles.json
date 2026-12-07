@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "nascimento-acai-hacker-club",
+    "title": "O nascimento do Açaí Hacker Club",
+    "category": "Cultura hacker",
+    "summary": "Por que estamos iniciando uma comunidade independente de eletrônica, sistemas embarcados e hardware aberto em Belém.",
+    "author": "Comunidade AHC — Belém, Pará",
+    "updated_at": "2026-12-06",
+    "cover": "assets/illustrations/belem-sunset.svg",
+    "cover_alt": "Paisagem ribeirinha de Belém ao pôr do sol em pixel art",
+    "references": [
+      "https://acaihackerclub.com.br/manifesto/"
+    ],
+    "content_file": "content/articles/nascimento-acai-hacker-club.html"
+  }
+]

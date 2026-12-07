@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "pisca-led-esp32-c6",
+    "title": "Pisca LED com ESP32-C6 e MicroPython",
+    "summary": "Primeiro experimento guiado de saída digital (GPIO) com resistor limitador e código MicroPython.",
+    "level": "Iniciante",
+    "technologies": ["MicroPython", "ESP32", "Eletrônica"],
+    "components": ["ESP32-C6 DevKit", "LED 5 mm", "Resistor 220 Ω", "Protoboard", "Jumpers"],
+    "concepts": ["GPIO", "Saída digital", "Lei de Ohm", "Resistor limitador"],
+    "estimated_time": "30 min",
+    "status": "Proposta",
+    "cover": "assets/illustrations/esp32-c6-lab.svg",
+    "cover_alt": "Ilustração em pixel art de ESP32-C6 conectado a LED",
+    "repository_url": null,
+    "board_compatibility": "ESP32-C6 DevKit (verificar pinagem exata do modelo antes de ligar)",
+    "electrical_warnings": [
+      "Nunca ligue um LED diretamente ao pino GPIO sem resistor limitador (ex.: 220 Ω a 330 Ω).",
+      "Os pinos do ESP32-C6 operam em nível lógico de 3,3 V — não aplique 5 V nos GPIOs."
+    ],
+    "content_file": "content/projects/pisca-led-esp32-c6.html"
+  }
+]

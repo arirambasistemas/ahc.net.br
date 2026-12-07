@@ -1,0 +1,114 @@
+<article class="project-doc">
+  <section id="visao-geral">
+    <h2>1. Visão geral</h2>
+    <p>Este guia documenta o primeiro experimento proposto na trilha <strong>ESP Lab / MicroPython Lab</strong>: acionar um LED externo usando um pino GPIO de uma placa <strong>ESP32-C6</strong> em nível lógico de 3,3 V.</p>
+    <p><span class="badge badge-warn">Estado: Proposta (ainda não validado em bancada comunitária)</span></p>
+  </section>
+
+  <section id="objetivo">
+    <h2>2. Objetivo</h2>
+    <p>Compreender como configurar um pino de saída digital em MicroPython, calcular a proteção básica de um LED com resistor limitador e testar o ciclo liga/desliga com segurança.</p>
+  </section>
+
+  <section id="conhecimentos">
+    <h2>3. Conhecimentos necessários</h2>
+    <ul>
+      <li>Noções básicas de alimentação USB (5 V na entrada da placa, 3,3 V na lógica).</li>
+      <li>Identificação de polaridade do LED (ânodo maior / cátodo chanfrado).</li>
+    </ul>
+  </section>
+
+  <section id="materiais">
+    <h2>4. Lista de materiais</h2>
+    <table>
+      <thead><tr><th>Item</th><th>Quantidade</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td>Placa ESP32-C6 DevKit</td><td>1</td><td>Confirmar pinout do fabricante</td></tr>
+        <tr><td>LED difuso 5 mm</td><td>1</td><td>Qualquer cor padrão (~20 mA máx.)</td></tr>
+        <tr><td>Resistor 220 Ω (1/4 W)</td><td>1</td><td>Limita corrente do GPIO (3,3 V)</td></tr>
+        <tr><td>Protoboard + jumpers</td><td>1 kit</td><td>Montagem sem solda</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="aquisicao">
+    <h2>5. Links para aquisição</h2>
+    <p>Não mantemos links comerciais patrocinados. Os componentes podem ser encontrados em lojas locais de eletrônica de Belém ou distribuidores de hardware aberto.</p>
+  </section>
+
+  <section id="diagrama">
+    <h2>6. Diagrama eletrônico</h2>
+    <p>Conexão em série: <code>GPIO 10 → Resistor 220 Ω → Ânodo (+) do LED → Cátodo (-) do LED → GND</code>.</p>
+  </section>
+
+  <section id="pinagem">
+    <h2>7. Pinagem</h2>
+    <table>
+      <thead><tr><th>Pino ESP32-C6</th><th>Função</th><th>Conexão</th></tr></thead>
+      <tbody>
+        <tr><td>GPIO 10</td><td>Saída digital (3,3 V)</td><td>Terminal do resistor 220 Ω</td></tr>
+        <tr><td>GND</td><td>Referência 0 V</td><td>Cátodo (-) do LED</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="ambiente">
+    <h2>8. Preparação do ambiente</h2>
+    <p>Instale o Thonny IDE ou <code>mpremote</code> e utilize um cabo USB-C de dados conectado ao computador.</p>
+  </section>
+
+  <section id="firmware">
+    <h2>9. Instalação do firmware</h2>
+    <p>Grave a imagem oficial mais recente do MicroPython para <strong>ESP32-C6</strong> seguindo a documentação oficial em <a href="https://micropython.org/download/" rel="noopener noreferrer">micropython.org/download</a>.</p>
+  </section>
+
+  <section id="codigo">
+    <h2>10. Código-fonte</h2>
+    <div class="terminal-box">
+      <div class="terminal-head">
+        <span>main.py (MicroPython)</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-copy-target="proj-code-1">Copiar código</button>
+      </div>
+      <pre><code id="proj-code-1">from machine import Pin
+from time import sleep
+
+led = Pin(10, Pin.OUT)
+
+while True:
+    led.value(1)
+    sleep(1)
+    led.value(0)
+    sleep(1)</code></pre>
+    </div>
+  </section>
+
+  <section id="montagem">
+    <h2>11. Montagem</h2>
+    <ol>
+      <li>Desconecte a placa da porta USB antes de montar os fios.</li>
+      <li>Encaixe o LED na protoboard respeitando ânodo e cátodo.</li>
+      <li>Ligue o resistor de 220 Ω entre o GPIO 10 e o ânodo do LED, e o cátodo ao GND.</li>
+    </ol>
+  </section>
+
+  <section id="testes">
+    <h2>12. Testes</h2>
+    <p>Conecte o cabo USB, execute <code>main.py</code> no REPL e observe o intervalo de 1 segundo aceso / 1 segundo apagado.</p>
+  </section>
+
+  <section id="resultados">
+    <h2>13. Resultados</h2>
+    <p><strong>Resultado esperado:</strong> O LED pisca continuamente a cada 1 segundo sem aquecimento do resistor ou da placa.</p>
+    <p><strong>Resultado observado:</strong> Pendente de registro físico em bancada (projeto em estado <em>Proposta</em>).</p>
+  </section>
+
+  <section id="problemas">
+    <h2>14. Problemas conhecidos</h2>
+    <p>Se o LED não acender, verifique a polaridade invertida ou se o pino GPIO escolhido difere da variante específica da sua placa ESP32-C6.</p>
+  </section>
+
+  <section id="melhorias">
+    <h2>15. Melhorias futuras</h2>
+    <p>Adicionar controle de brilho via PWM e leitura de botão físico para alternar frequência.</p>
+  </section>
+</article>
