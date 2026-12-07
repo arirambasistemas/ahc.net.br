@@ -14,7 +14,7 @@ def check_site(dist_dir: pathlib.Path) -> list[str]:
     if not dist_dir.exists():
         return [f"Diretório não encontrado: {dist_dir}"]
 
-    for required in ["index.html", "404.html", "sitemap.xml", "robots.txt", "CNAME", ".nojekyll"]:
+    for required in ["index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "CNAME", ".nojekyll"]:
         if not (dist_dir / required).exists():
             errors.append(f"Arquivo obrigatório ausente: {required}")
 
@@ -31,8 +31,11 @@ def check_site(dist_dir: pathlib.Path) -> list[str]:
             errors.append(f"{f.relative_to(dist_dir)}: <title> ausente")
         if 'name="description"' not in text:
             errors.append(f"{f.relative_to(dist_dir)}: meta description ausente")
-        if 'rel="canonical"' not in text:
+        is_404 = f.relative_to(dist_dir).as_posix() == "404.html"
+        if not is_404 and 'rel="canonical"' not in text:
             errors.append(f"{f.relative_to(dist_dir)}: link canonical ausente")
+        if is_404 and not re.search(r'<meta name="robots" content="noindex(?:,|\s).*?">', text):
+            errors.append("404.html: deve permanecer fora do índice com noindex")
         for img_tag in IMG_RE.findall(text):
             if "alt=" not in img_tag:
                 errors.append(f"{f.relative_to(dist_dir)}: <img> sem atributo alt: {img_tag[:60]}")
