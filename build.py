@@ -302,8 +302,7 @@ def render_page(slug: str, preview: bool) -> str:
     <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{root}apple-touch-icon-180.png">
     <link rel="manifest" href="{root}site.webmanifest">
-    <!-- Work Sans usa font-display: swap; não pré-carregamos o TTF grande para priorizar conteúdo e imagem principal. -->
-    <link rel="preload" href="{root}fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{root}fonts/ibm-plex-mono-400.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="{root}index.css">
   </head>
   <body id="top">
