@@ -11,22 +11,22 @@ SITE_URL = f"https://{DOMAIN}"
 UPDATED_ISO = "2026-12-07"
 
 PAGES = {
-    "": ("home", "Açaí Hacker Club", "Comunidade independente de cultura hacker, eletrônica e projetos maker em Belém, Pará."),
-    "manifesto": ("manifesto", "Manifesto", "Os princípios, a cultura e a visão que orientam o Açaí Hacker Club."),
-    "equipamentos": ("equipamentos", "Equipamentos", "A proposta de equipamentos e espaços compartilhados do Açaí Hacker Club."),
-    "metodologia": ("metodologia", "Metodologia", "Como aprendemos: curiosidade, investigação, prototipagem e conhecimento compartilhado."),
-    "projetos": ("projetos", "Projetos", "Propostas de eletrônica, sistemas embarcados, MicroPython, Arduino e IoT para construir em comunidade."),
-    "participar": ("participar", "Participe", "Registre seu interesse e ajude a construir a comunidade Açaí Hacker Club."),
-    "sobre": ("sobre", "Sobre o projeto", "Conheça a iniciativa independente e o momento atual do Açaí Hacker Club."),
-    "roadmap": ("roadmap", "Roadmap", "As etapas propostas para a formação da comunidade e de um laboratório coletivo."),
-    "conduta": ("conduta", "Código de conduta", "Princípios de convivência, ética hacker e segurança do Açaí Hacker Club."),
-    "privacidade": ("privacidade", "Política de privacidade", "Como tratamos os dados pessoais enviados ao Açaí Hacker Club."),
+    "": ("home", "Açaí Hacker Club", "Comunidade independente em formação que leva eletrônica prática, MicroPython, ESP e Arduino a escolas públicas, espaços comunitários e periferias de Belém."),
+    "manifesto": ("manifesto", "Manifesto", "Conheça os princípios do Açaí Hacker Club e nossa proposta de levar tecnologia para as comunidades de Belém."),
+    "equipamentos": ("equipamentos", "Equipamentos e kits", "Uma proposta transparente de kits portáteis para aprender eletrônica, MicroPython, ESP e Arduino em comunidade."),
+    "metodologia": ("metodologia", "Como aprendemos", "Um caminho prático e colaborativo: perguntar, investigar, prototipar, testar e compartilhar."),
+    "projetos": ("projetos", "Projetos", "Ideias abertas de eletrônica, MicroPython, ESP e Arduino para aprender fazendo."),
+    "participar": ("participar", "Participe", "Jovens, educadores, voluntários, escolas e doadores de componentes podem construir o Açaí Hacker Club."),
+    "sobre": ("sobre", "Sobre o projeto", "Uma comunidade independente em formação em Belém e Região Metropolitana, sem sede fixa."),
+    "roadmap": ("roadmap", "Próximos passos", "Etapas propostas para formar a comunidade e levar atividades de tecnologia a novos espaços."),
+    "conduta": ("conduta", "Convivência", "Combinados de acolhimento, ética hacker, segurança e respeito no Açaí Hacker Club."),
+    "privacidade": ("privacidade", "Privacidade", "Entenda como o Açaí Hacker Club trata os dados enviados no formulário de interesse."),
 }
 NAV = (
     ("", "Início"),
     ("manifesto", "Manifesto"),
-    ("equipamentos", "Equipamentos"),
-    ("metodologia", "Metodologia"),
+    ("equipamentos", "Kits"),
+    ("metodologia", "Como aprendemos"),
     ("projetos", "Projetos"),
     ("participar", "Participe"),
 )
@@ -156,26 +156,26 @@ def render_page(slug: str, preview: bool) -> str:
   <body id="top">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <div class="topbar"><div class="container topbar__in">
-      <span class="topbar__item">Comunidade independente em formação · Belém, Pará</span>
-      <span class="topbar__item status"><span class="status__dot" aria-hidden="true"></span>status: community_building</span>
+      <span class="topbar__item">Belém e Região Metropolitana · periferia amazônica</span>
+      <span class="topbar__item status"><span class="status__dot" aria-hidden="true"></span>comunidade em formação</span>
     </div></div>
     <header class="header">
       <div class="container header__in">
         <a class="brand" href="{route_href('', slug, preview)}" aria-label="Açaí Hacker Club — página inicial"><img class="pixel" src="{root}img/emblema-64.webp" srcset="{root}img/emblema-64.webp 1x, {root}img/emblema-128.webp 2x" width="52" height="52" alt=""><span class="brand__name">Açaí <span>Hacker</span> Club</span></a>
         <nav class="nav" aria-label="Navegação principal">{nav_links}</nav>
-        <a class="btn btn--primary btn--sm header__cta" href="{route_href('participar', slug, preview)}">Seja membro fundador</a>
+        <a class="btn btn--primary btn--sm header__cta" href="{route_href('participar', slug, preview)}">Quero somar</a>
         <details class="mnav" data-mnav>
           <summary aria-label="Abrir menu de navegação"><svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></summary>
-          <div class="mnav__panel">{mobile_links}<a class="btn btn--primary" href="{route_href('participar', slug, preview)}">Seja membro fundador</a></div>
+          <div class="mnav__panel">{mobile_links}<a class="btn btn--primary" href="{route_href('participar', slug, preview)}">Quero somar</a></div>
         </details>
       </div>
     </header>
     <main id="conteudo" tabindex="-1">{fragment}</main>
     <footer class="footer"><div class="container">
       <div class="footer__grid">
-        <div><a class="brand" href="{route_href('', slug, preview)}"><img class="pixel" src="{root}img/emblema-64.webp" width="44" height="44" alt=""><span class="brand__name">Açaí <span>Hacker</span> Club</span></a><p class="footer__tag mt-4">Cultivando a curiosidade, construindo o futuro.</p><p>Belém, Pará, Amazônia brasileira.</p></div>
-        <nav aria-label="Explore o projeto"><h2>Explore</h2><ul class="footer__links">{''.join(f'<li><a href="{route_href(target, slug, preview)}">{label}</a></li>' for target, label in NAV[1:])}<li><a href="{route_href("roadmap", slug, preview)}">Roadmap</a></li></ul></nav>
-        <nav aria-label="Transparência e convivência"><h2>Comunidade</h2><ul class="footer__links"><li><a href="{route_href("sobre", slug, preview)}">Sobre o projeto</a></li><li><a href="{route_href("conduta", slug, preview)}">Código de conduta</a></li><li><a href="{route_href("privacidade", slug, preview)}">Política de privacidade</a></li></ul></nav>
+        <div><a class="brand" href="{route_href('', slug, preview)}"><img class="pixel" src="{root}img/emblema-64.webp" width="44" height="44" alt=""><span class="brand__name">Açaí <span>Hacker</span> Club</span></a><p class="footer__tag mt-4">Tecnologia feita junto, em Belém.</p><p>Comunidade em formação · sem sede fixa.</p></div>
+        <nav aria-label="Explore o projeto"><h2>Conheça o AHC</h2><ul class="footer__links">{''.join(f'<li><a href="{route_href(target, slug, preview)}">{label}</a></li>' for target, label in NAV[1:])}<li><a href="{route_href("roadmap", slug, preview)}">Próximos passos</a></li></ul></nav>
+        <nav aria-label="Transparência e convivência"><h2>Comunidade</h2><ul class="footer__links"><li><a href="{route_href("sobre", slug, preview)}">Sobre o projeto</a></li><li><a href="{route_href("conduta", slug, preview)}">Convivência</a></li><li><a href="{route_href("privacidade", slug, preview)}">Privacidade</a></li></ul></nav>
       </div>
       <div class="footer__bottom"><span>© 2026 Açaí Hacker Club. Iniciativa independente em formação.</span><span>Feito em Belém, no Pará.</span></div>
     </div></footer>

@@ -1,9 +1,9 @@
 <section class="section" id="participe" aria-labelledby="participe-titulo">
         <div class="container">
           <div class="section-head">
-            <span class="eyebrow"><span class="eyebrow__n">10 //</span> Membros fundadores</span>
-            <h2 id="participe-titulo">Todo laboratório começa com uma ideia. E com pessoas dispostas a construir.</h2>
-            <p>Manifeste interesse em participar. Leva poucos minutos e não custa nada.</p>
+            <span class="eyebrow"><span class="eyebrow__n">06 //</span> Chegue junto</span>
+            <h2 id="participe-titulo">Você pode ajudar a colocar essa ideia em movimento.</h2>
+            <p>Conte o que quer aprender e como pode contribuir. Registrar interesse é gratuito e não exige experiência.</p>
           </div>
           <div class="form-wrap">
             <!-- CONFIGURAÇÃO: o formulário envia JSON (POST) para o endereço em data-endpoint. Troque pelo seu backend; veja o README. -->
@@ -21,13 +21,13 @@
                   <label class="field__label" for="f-cidade">Cidade <span class="req" aria-hidden="true">*</span></label><input class="input" id="f-cidade" name="cidade" type="text" autocomplete="address-level2" maxlength="80" required aria-describedby="e-cidade"><span class="field__error" id="e-cidade" data-error-for="cidade"></span>
                 </div>
                 <div class="field">
-                  <label class="field__label" for="f-nivel">Nível de conhecimento em eletrônica <span class="req" aria-hidden="true">*</span></label>
+                  <label class="field__label" for="f-nivel">Sua experiência com eletrônica <span class="req" aria-hidden="true">*</span></label>
                   <select class="select" id="f-nivel" name="nivel" required aria-describedby="e-nivel">
-                    <option value="">Selecione…</option>
-                    <option value="nenhum">Nunca mexi com eletrônica</option>
-                    <option value="iniciante">Iniciante</option>
-                    <option value="intermediario">Intermediário</option>
-                    <option value="avancado">Avançado</option>
+                    <option value="">Escolha uma opção…</option>
+                    <option value="nenhum">Ainda não experimentei</option>
+                    <option value="iniciante">Estou começando</option>
+                    <option value="intermediario">Já fiz alguns projetos</option>
+                    <option value="avancado">Tenho experiência</option>
                   </select>
                   <span class="field__error" id="e-nivel" data-error-for="nivel"></span>
                 </div>
@@ -37,18 +37,18 @@
                 <div class="checks">
                   <label class="check"><input type="checkbox" name="areas" value="Eletrônica" aria-describedby="e-areas">Eletrônica</label><label class="check"><input type="checkbox" name="areas" value="MicroPython" aria-describedby="e-areas">MicroPython</label><label class="check"><input type="checkbox" name="areas" value="ESP32" aria-describedby="e-areas">ESP32</label><label class="check"><input type="checkbox" name="areas" value="Arduino" aria-describedby="e-areas">Arduino</label><label class="check"><input type="checkbox" name="areas" value="IoT" aria-describedby="e-areas">IoT</label><label class="check"><input type="checkbox" name="areas" value="Robótica" aria-describedby="e-areas">Robótica</label><label class="check"><input type="checkbox" name="areas" value="Reparo eletrônico" aria-describedby="e-areas">Reparo eletrônico</label><label class="check"><input type="checkbox" name="areas" value="Organização de eventos" aria-describedby="e-areas">Organização de eventos</label><label class="check"><input type="checkbox" name="areas" value="Documentação" aria-describedby="e-areas">Documentação</label><label class="check"><input type="checkbox" name="areas" value="Infraestrutura" aria-describedby="e-areas">Infraestrutura</label>
                 </div>
-                <span class="field__hint">Escolha uma ou mais.</span><span class="field__error" id="e-areas" data-error-for="areas"></span>
+                <span class="field__hint">Escolha uma ou mais. Você não precisa ter experiência para participar.</span><span class="field__error" id="e-areas" data-error-for="areas"></span>
               </fieldset>
               <div class="field">
                 <label class="field__label" for="f-tec">Tecnologias que deseja aprender</label><input class="input" id="f-tec" name="tecnologias" type="text" maxlength="200" placeholder="Ex.: MicroPython, MQTT, soldagem">
               </div>
               <div class="field">
-                <label class="field__label" for="f-contrib">Como gostaria de contribuir?</label>
+                <label class="field__label" for="f-contrib">Como você gostaria de somar?</label>
                 <textarea class="textarea" id="f-contrib" name="contribuicao" maxlength="800" aria-describedby="h-contrib"></textarea>
-                <span class="field__hint" id="h-contrib">Ensinando, documentando, organizando eventos, cedendo espaço, emprestando equipamentos… Se for uma instituição, diga qual. Não inclua dados sensíveis.</span>
+                <span class="field__hint" id="h-contrib">Pode ser como voluntário, doando componentes, propondo uma oficina ou aproximando uma escola ou espaço comunitário. Não inclua dados sensíveis.</span>
               </div>
               <div class="field">
-                <label class="field__label" for="f-disp">Disponibilidade para encontros presenciais <span class="req" aria-hidden="true">*</span></label>
+                  <label class="field__label" for="f-disp">Pode participar de encontros presenciais? <span class="req" aria-hidden="true">*</span></label>
                 <select class="select" id="f-disp" name="disponibilidade" required aria-describedby="e-disp">
                   <option value="">Selecione…</option>
                   <option value="sim">Sim, tenho disponibilidade</option>
@@ -60,11 +60,11 @@
               <!-- Isca anti-spam: pessoas não veem nem preenchem. -->
               <div class="hp" aria-hidden="true"><label>Não preencha este campo <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
               <div class="field">
-                <label class="check check--consent"><input type="checkbox" name="consentimento" value="sim" required aria-describedby="e-consent"><span>Concordo em receber comunicações sobre a comunidade Açaí Hacker Club e com o tratamento dos meus dados para esse fim, conforme a <a href="#politica-de-privacidade">política de privacidade</a>. Posso revogar a qualquer momento. <span class="req" aria-hidden="true">*</span></span></label><span class="field__error" id="e-consent" data-error-for="consentimento"></span>
+                <label class="check check--consent"><input type="checkbox" name="consentimento" value="sim" required aria-describedby="e-consent"><span>Quero receber notícias do Açaí Hacker Club e concordo com o uso dos meus dados para esse contato, conforme a <a href="#politica-de-privacidade">política de privacidade</a>. Posso mudar de ideia a qualquer momento. <span class="req" aria-hidden="true">*</span></span></label><span class="field__error" id="e-consent" data-error-for="consentimento"></span>
               </div>
-              <p class="form__legal"><svg class="inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> O cadastro representa apenas interesse em participar da comunidade. Não constitui vínculo associativo, contrato ou obrigação financeira, e não há cobrança nesta fase. Seus dados não serão publicados.</p>
+              <p class="form__legal"><svg class="inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Este formulário registra seu interesse; não cria vínculo associativo nem obrigação financeira. Não há cobrança nesta fase e seus dados não serão publicados.</p>
               <div class="form__status" data-form-status role="status" aria-live="polite" tabindex="-1"></div>
-              <button class="btn btn--primary" type="submit" data-submit>Quero fazer parte da construção <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <button class="btn btn--primary" type="submit" data-submit>Quero somar ao AHC <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </form>
           </div>
         </div>
@@ -72,19 +72,19 @@
 <section class="section section--alt" id="parcerias" aria-labelledby="parcerias-titulo">
         <div class="container">
           <div class="section-head">
-            <span class="eyebrow"><span class="eyebrow__n">11 //</span> Parcerias</span>
-            <h2 id="parcerias-titulo">Construa conosco</h2>
-            <p>Convidamos instituições interessadas em disponibilizar espaços, compartilhar equipamentos, realizar oficinas ou apoiar projetos.</p>
+            <span class="eyebrow">Escolas e espaços parceiros</span>
+            <h2 id="parcerias-titulo">Ajude a levar a bancada até a comunidade.</h2>
+            <p>Escolas públicas, educadores e espaços comunitários podem conversar com a gente sobre oficinas, locais para encontros e projetos feitos em conjunto.</p>
           </div>
           <ul class="grid grid--4">
             <li class="partner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2"/></svg>Universidades</li>
             <li class="partner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2"/></svg>Institutos federais</li>
-            <li class="partner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Escolas técnicas</li>
+            <li class="partner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Escolas públicas e técnicas</li>
             <li class="partner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></svg>Empresas de tecnologia</li>
             <li class="partner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Laboratórios</li>
             <li class="partner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 4 5"/></svg>Coworkings</li>
             <li class="partner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-10 6"/></svg>Comunidades de software livre</li>
-            <li class="partner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Profissionais e entusiastas</li>
+            <li class="partner"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Voluntários e entusiastas</li>
           </ul>
           <p class="center mt-6"><a class="btn btn--secondary" href="#participe">Quero apoiar a iniciativa <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
@@ -100,31 +100,31 @@
             <details>
               <summary>O que é o Açaí Hacker Club?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>É uma iniciativa independente de tecnologia, cultura hacker, eletrônica e sistemas embarcados, originária de Belém, Pará. Reúne pessoas interessadas em aprender, experimentar, construir dispositivos, programar microcontroladores e compartilhar conhecimento. A comunidade está em fase de formação.</p>
+                <p>É uma comunidade independente em formação, de Belém e Região Metropolitana. Queremos levar eletrônica prática, MicroPython, placas ESP e Arduino a escolas públicas, espaços comunitários e periferias.</p>
               </div>
             </details>
             <details>
               <summary>Preciso saber programar?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>Não. Há espaço para quem nunca escreveu uma linha de código e para quem já programa há anos. A ideia é aprender juntos, começando pelo básico.</p>
+                <p>Não. A proposta é aprender na prática, começando pelo que cada pessoa já sabe e construindo junto.</p>
               </div>
             </details>
             <details>
               <summary>Preciso ter equipamentos?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>Não é necessário ter equipamentos para registrar interesse. À medida que a comunidade se organizar, discutiremos formas de compartilhar materiais e de realizar atividades com recursos acessíveis.</p>
+                <p>Não. O objetivo dos kits itinerantes é levar ferramentas às atividades. A comunidade ainda está se formando e vai organizar os materiais com apoio de participantes e parceiros.</p>
               </div>
             </details>
             <details>
               <summary>Posso participar sendo iniciante?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>Sim. Iniciantes são bem-vindos e fazem parte do propósito da comunidade. O formulário pergunta seu nível de conhecimento apenas para ajudar a planejar atividades adequadas.</p>
+                <p>Sim. Você pode chegar sem experiência. Perguntamos sobre seu contato com eletrônica para planejar atividades que acolham diferentes níveis.</p>
               </div>
             </details>
             <details>
               <summary>A comunidade possui uma sede?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>Não. Ainda não existe sede física nem laboratório em funcionamento. Os laboratórios apresentados no site são áreas temáticas propostas. A visão de um espaço compartilhado está no roadmap, sem datas definidas.</p>
+                <p>Não temos sede fixa. A proposta é levar atividades e kits a escolas e espaços comunitários. Um espaço compartilhado pode ser uma etapa futura, sem data definida.</p>
               </div>
             </details>
             <details>
@@ -136,25 +136,25 @@
             <details>
               <summary>Como serão organizados os encontros?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>Ainda será definido. Os primeiros encontros serão organizados a partir das manifestações de interesse, considerando cidade, disponibilidade e áreas escolhidas. Quem consentir receberá as informações sobre a comunidade.</p>
+                <p>Estamos formando o grupo que vai organizar as primeiras atividades. Vamos considerar os interesses, a cidade e a disponibilidade de quem se cadastrar.</p>
               </div>
             </details>
             <details>
-              <summary>O que significa ser membro fundador?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
+              <summary>O que significa participar desde o começo?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>É participar desde o início da construção da comunidade, ajudando a definir seus rumos. Nesta fase, o cadastro representa apenas interesse em participar: não constitui vínculo associativo, contrato ou obrigação financeira.</p>
+                <p>É ajudar a dar forma à comunidade desde o começo. Por enquanto, o cadastro registra apenas seu interesse: não cria vínculo associativo nem obrigação financeira.</p>
               </div>
             </details>
             <details>
               <summary>Posso contribuir com projetos e documentação?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>Sim. Contribuições com projetos, documentação, organização de eventos e infraestrutura são bem-vindas. Informe no formulário como gostaria de ajudar.</p>
+                <p>Sim. Você pode propor projetos, documentar, apoiar oficinas, oferecer componentes ou ajudar na organização. Conte no formulário como quer contribuir.</p>
               </div>
             </details>
             <details>
               <summary>Como uma instituição pode apoiar a iniciativa?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></summary>
               <div class="faq__a">
-                <p>Universidades, institutos, escolas técnicas, empresas, laboratórios, coworkings e comunidades podem apoiar cedendo espaços, compartilhando equipamentos, realizando oficinas ou colaborando em projetos. Use o formulário da seção “Participe”, informando a instituição no campo sobre como gostaria de contribuir.</p>
+                <p>Escolas públicas, espaços comunitários, universidades, institutos e outros grupos podem conversar com a gente sobre oficinas, espaços e projetos. Use o campo “Como você gostaria de somar?” para apresentar a instituição.</p>
               </div>
             </details>
           </div>
