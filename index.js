@@ -280,6 +280,61 @@ function iniciarFormulario() {
 }
 
 /* ------------------------------------------------------------------ *
+ * 7. Galeria: filtros e ampliação acessível de imagens
+ * ------------------------------------------------------------------ */
+function iniciarGaleria() {
+  const galeria = $('[data-media-gallery]');
+  if (!galeria) return;
+  const itens = $$('[data-media-item]', galeria);
+  const filtros = $$('[data-media-filter]');
+  const status = $('[data-media-status]');
+  filtros.forEach((botao) => botao.addEventListener('click', () => {
+    const filtro = botao.dataset.mediaFilter;
+    let visiveis = 0;
+    itens.forEach((item) => {
+      item.hidden = filtro !== 'todos' && item.dataset.mediaItem !== filtro;
+      if (!item.hidden) visiveis++;
+    });
+    filtros.forEach((outro) => outro.setAttribute('aria-pressed', String(outro === botao)));
+    if (status) status.textContent = `${visiveis} ${visiveis === 1 ? 'item exibido' : 'itens exibidos'}.`;
+  }));
+
+  const dialogo = $('[data-lightbox-dialog]');
+  if (!dialogo) return;
+  const imagem = $('[data-lightbox-image]', dialogo);
+  const legenda = $('[data-lightbox-caption]', dialogo);
+  if (!imagem || !legenda) return;
+  $$('[data-lightbox-src]', galeria).forEach((botao) => botao.addEventListener('click', () => {
+    imagem.src = botao.dataset.lightboxSrc;
+    imagem.alt = botao.dataset.lightboxAlt || '';
+    legenda.textContent = botao.dataset.lightboxCaption || '';
+    dialogo.showModal();
+  }));
+  dialogo.addEventListener('click', (evento) => {
+    if (evento.target === dialogo) dialogo.close();
+  });
+}
+
+/* ------------------------------------------------------------------ *
+ * 8. Animação de entrada ao rolar, com melhoria progressiva
+ * ------------------------------------------------------------------ */
+function iniciarRevelacao() {
+  if (reduzMovimento || !('IntersectionObserver' in window)) return;
+  const alvos = $$('.section-head, .home-summary > div, .grid > .card, .roadmap > li, .media-card');
+  if (!alvos.length) return;
+  const observador = new IntersectionObserver((entradas, atual) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('is-revealed');
+        atual.unobserve(entrada.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  alvos.forEach((alvo) => observador.observe(alvo));
+  doc.documentElement.classList.add('reveal-ready');
+}
+
+/* ------------------------------------------------------------------ *
  * Inicialização
  * ------------------------------------------------------------------ */
 iniciarMenu();
@@ -287,3 +342,5 @@ iniciarBotaoTopo();
 iniciarTerminal();
 iniciarFiltroProjetos();
 iniciarFormulario();
+iniciarGaleria();
+iniciarRevelacao();

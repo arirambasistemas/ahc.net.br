@@ -16,6 +16,7 @@ PAGES = {
     "equipamentos": ("equipamentos", "Equipamentos e kits", "Uma proposta transparente de kits portáteis para aprender eletrônica, MicroPython, ESP e Arduino em comunidade."),
     "metodologia": ("metodologia", "Como aprendemos", "Um caminho prático e colaborativo: perguntar, investigar, prototipar, testar e compartilhar."),
     "projetos": ("projetos", "Projetos", "Ideias abertas de eletrônica, MicroPython, ESP e Arduino para aprender fazendo."),
+    "cursos": ("cursos", "Cursos para instituições", "Cursos de programação com Python, MicroPython e ESP32 oferecidos a instituições estaduais e privadas."),
     "participar": ("participar", "Participe", "Jovens, educadores, voluntários, escolas e doadores de componentes podem construir o Açaí Hacker Club."),
     "sobre": ("sobre", "Sobre o projeto", "Uma comunidade independente em formação em Belém e Região Metropolitana, sem sede fixa."),
     "roadmap": ("roadmap", "Próximos passos", "Etapas propostas para formar a comunidade e levar atividades de tecnologia a novos espaços."),
@@ -26,6 +27,7 @@ NAV = (
     ("", "Início"),
     ("manifesto", "Manifesto"),
     ("equipamentos", "Kits"),
+    ("cursos", "Cursos"),
     ("metodologia", "Como aprendemos"),
     ("projetos", "Projetos"),
     ("participar", "Participe"),
@@ -120,11 +122,13 @@ def render_page(slug: str, preview: bool) -> str:
         f'{" aria-current=\"page\"" if target == slug else ""}>{label}</a>'
         for target, label in NAV
     )
+    nav_links += f'<a class="nav__link" href="{route_href("", slug, preview)}#galeria">Galeria</a>'
     mobile_links = "".join(
         f'<a href="{route_href(target, slug, preview)}"'
         f'{" aria-current=\"page\"" if target == slug else ""}>{label}</a>'
         for target, label in NAV
     )
+    mobile_links += f'<a href="{route_href("", slug, preview)}#galeria">Fotos e vídeos</a>'
     canonical_path = f"/{slug}/" if slug else "/"
     return f'''<!doctype html>
 <html lang="pt-BR">
@@ -135,7 +139,7 @@ def render_page(slug: str, preview: bool) -> str:
     <meta name="description" content="{description}">
     <link rel="canonical" href="{SITE_URL}{canonical_path}">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#f7fcfb">
+    <meta name="theme-color" content="#0b1026">
     <meta name="color-scheme" content="light">
     <meta property="og:site_name" content="Açaí Hacker Club">
     <meta property="og:locale" content="pt_BR">
@@ -143,13 +147,13 @@ def render_page(slug: str, preview: bool) -> str:
     <meta property="og:title" content="{title} | Açaí Hacker Club">
     <meta property="og:description" content="{description}">
     <meta property="og:url" content="{SITE_URL}{canonical_path}">
-    <meta property="og:image" content="{SITE_URL}/img/og-ahc.png">
+    <meta property="og:image" content="{SITE_URL}/img/identidade/ahc-logo-og.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="{root}favicon.ico" sizes="48x48">
     <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{root}apple-touch-icon-180.png">
     <link rel="manifest" href="{root}site.webmanifest">
-    <link rel="preload" href="{root}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{root}fonts/worksans-variable.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="{root}fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{root}index.css">
   </head>
@@ -161,7 +165,7 @@ def render_page(slug: str, preview: bool) -> str:
     </div></div>
     <header class="header">
       <div class="container header__in">
-        <a class="brand" href="{route_href('', slug, preview)}" aria-label="Açaí Hacker Club — página inicial"><img class="pixel" src="{root}img/emblema-64.webp" srcset="{root}img/emblema-64.webp 1x, {root}img/emblema-128.webp 2x" width="52" height="52" alt=""><span class="brand__name">Açaí <span>Hacker</span> Club</span></a>
+        <a class="brand" href="{route_href('', slug, preview)}" aria-label="Açaí Hacker Club — página inicial"><img class="pixel" src="{root}img/identidade/ahc-emblema-principal.png" width="52" height="48" alt=""><span class="brand__name">Açaí <span>Hacker</span> Club</span></a>
         <nav class="nav" aria-label="Navegação principal">{nav_links}</nav>
         <a class="btn btn--primary btn--sm header__cta" href="{route_href('participar', slug, preview)}">Quero somar</a>
         <details class="mnav" data-mnav>
@@ -173,7 +177,7 @@ def render_page(slug: str, preview: bool) -> str:
     <main id="conteudo" tabindex="-1">{fragment}</main>
     <footer class="footer"><div class="container">
       <div class="footer__grid">
-        <div><a class="brand" href="{route_href('', slug, preview)}"><img class="pixel" src="{root}img/emblema-64.webp" width="44" height="44" alt=""><span class="brand__name">Açaí <span>Hacker</span> Club</span></a><p class="footer__tag mt-4">Tecnologia feita junto, em Belém.</p><p>Comunidade em formação · sem sede fixa.</p></div>
+        <div><a class="brand" href="{route_href('', slug, preview)}"><img class="pixel" src="{root}img/identidade/ahc-emblema-principal.png" width="44" height="41" alt=""><span class="brand__name">Açaí <span>Hacker</span> Club</span></a><p class="footer__tag mt-4">Tecnologia feita junto, em Belém.</p><p>Comunidade em formação · sem sede fixa.</p></div>
         <nav aria-label="Explore o projeto"><h2>Conheça o AHC</h2><ul class="footer__links">{''.join(f'<li><a href="{route_href(target, slug, preview)}">{label}</a></li>' for target, label in NAV[1:])}<li><a href="{route_href("roadmap", slug, preview)}">Próximos passos</a></li></ul></nav>
         <nav aria-label="Transparência e convivência"><h2>Comunidade</h2><ul class="footer__links"><li><a href="{route_href("sobre", slug, preview)}">Sobre o projeto</a></li><li><a href="{route_href("conduta", slug, preview)}">Convivência</a></li><li><a href="{route_href("privacidade", slug, preview)}">Privacidade</a></li></ul></nav>
       </div>

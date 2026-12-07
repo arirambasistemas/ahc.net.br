@@ -13,7 +13,7 @@
     </div>
     <figure class="home-hero__art">
       <div class="home-hero__art-frame">
-        <img src="img/emblema-ahc.webp" width="768" height="704" alt="Emblema do Açaí Hacker Club com a paisagem de Belém e um barco no rio." fetchpriority="high" decoding="async">
+        <img class="pixel" src="img/identidade/ahc-emblema-principal.png" width="1152" height="1056" alt="Emblema em pixel art do Açaí Hacker Club, com referências visuais a Belém e à Baía do Guajará." fetchpriority="high" decoding="async">
       </div>
       <figcaption><span>AHC // BELÉM, PA</span><span>Curiosidade em movimento</span></figcaption>
       <span class="home-hero__art-mark" aria-hidden="true">AHC</span>
@@ -89,6 +89,65 @@
     </div>
   </div>
 </section>
+<section class="section section--alt" aria-labelledby="cursos-home-titulo">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Formação para escolas</span>
+      <h2 id="cursos-home-titulo">Programação, eletrônica e projetos na sala de aula.</h2>
+      <p>Os cursos do AHC são oferecidos a instituições de ensino da rede estadual e a instituições privadas.</p>
+    </div>
+    <div class="grid grid--3">
+      <article class="card course-card"><span class="card__num">01 // PYTHON</span><h3>Introdução à Programação com Python</h3><p>Comece a programar com Python, passo a passo.</p></article>
+      <article class="card course-card"><span class="card__num">02 // MICROPYTHON</span><h3>Introdução ao MicroPython</h3><p>Una programação e eletrônica com MicroPython.</p></article>
+      <article class="card course-card"><span class="card__num">03 // ESP32</span><h3>Projetos multidisciplinares</h3><p>Crie projetos com MicroPython e ESP32 em diálogo com outras áreas.</p></article>
+    </div>
+    <p class="center mt-6"><a class="btn btn--primary" href="/cursos/">Conhecer os cursos <span aria-hidden="true">↗</span></a></p>
+  </div>
+</section>
+<section class="section section--media" id="galeria" aria-labelledby="galeria-titulo">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Imagens e registros</span>
+      <h2 id="galeria-titulo">Fotos, vídeos e o que estamos criando.</h2>
+      <p>O AHC ainda está se formando e não tem registros de oficinas. Enquanto os encontros não começam, veja a identidade visual oficial; fotos e vídeos reais entram aqui quando forem feitos.</p>
+    </div>
+    <div class="media-toolbar" role="group" aria-label="Filtrar itens da galeria">
+      <button class="tab" type="button" data-media-filter="todos" aria-pressed="true">Tudo</button>
+      <button class="tab" type="button" data-media-filter="imagem" aria-pressed="false">Imagens</button>
+      <button class="tab" type="button" data-media-filter="video" aria-pressed="false">Vídeos</button>
+      <span class="sr-only" aria-live="polite" data-media-status></span>
+    </div>
+    <div class="media-grid" data-media-gallery>
+      <article class="media-card" data-media-item="imagem">
+        <button class="media-card__open" type="button" data-lightbox-src="img/identidade/ahc-emblema-principal.png" data-lightbox-alt="Emblema oficial do Açaí Hacker Club em pixel art, com paisagem de Belém ao pôr do sol." data-lightbox-caption="Emblema oficial · identidade visual do AHC">
+          <span class="media-card__visual media-card__visual--emblem"><img class="pixel" src="img/identidade/ahc-emblema-principal.png" width="1152" height="1056" loading="lazy" alt=""></span>
+          <span class="media-card__meta"><span class="media-card__type">ARTE OFICIAL · AHC</span><strong>Uma marca feita de território e tecnologia.</strong><span class="media-card__action">Ampliar imagem <span aria-hidden="true">↗</span></span></span>
+        </button>
+      </article>
+      <article class="media-card" data-media-item="imagem">
+        <button class="media-card__open" type="button" data-lightbox-src="img/identidade/ahc-logo-horizontal.png" data-lightbox-alt="Logotipo horizontal do Açaí Hacker Club em pixel art, com escudo e letras douradas." data-lightbox-caption="Logotipo horizontal · identidade visual do AHC">
+          <span class="media-card__visual media-card__visual--logo"><img class="pixel" src="img/identidade/ahc-logo-horizontal.png" width="1552" height="672" loading="lazy" alt=""></span>
+          <span class="media-card__meta"><span class="media-card__type">ARTE OFICIAL · AHC</span><strong>Assinatura visual do clube.</strong><span class="media-card__action">Ampliar imagem <span aria-hidden="true">↗</span></span></span>
+        </button>
+      </article>
+      <article class="media-card" data-media-item="imagem">
+        <button class="media-card__open" type="button" data-lightbox-src="img/identidade/ahc-pcb.png" data-lightbox-alt="Arte técnica monocromática da placa de circuito AHC, pronta para ser usada como referência de silk." data-lightbox-caption="Arte de placa de circuito · produção AHC">
+          <span class="media-card__visual media-card__visual--pcb"><img class="pixel" src="img/identidade/ahc-pcb.png" width="1024" height="1024" loading="lazy" alt=""></span>
+          <span class="media-card__meta"><span class="media-card__type">HARDWARE ABERTO · AHC</span><strong>Uma trilha da identidade que pode virar placa.</strong><span class="media-card__action">Ampliar imagem <span aria-hidden="true">↗</span></span></span>
+        </button>
+      </article>
+      <article class="media-card media-card--pending" data-media-item="video">
+        <div class="media-card__visual media-card__visual--video" aria-hidden="true"><span class="media-card__play">▶</span><span class="media-card__signal">AHC // VÍDEO</span></div>
+        <div class="media-card__meta"><span class="media-card__type">VÍDEOS · EM BREVE</span><strong>Os primeiros encontros também vão virar memória.</strong><span class="media-card__note">Sem gravações por enquanto. Esta área recebe vídeos das atividades quando elas começarem.</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+<dialog class="lightbox" data-lightbox-dialog aria-label="Imagem ampliada">
+  <form method="dialog"><button class="lightbox__close" aria-label="Fechar imagem ampliada">Fechar <span aria-hidden="true">×</span></button></form>
+  <img data-lightbox-image alt="">
+  <p data-lightbox-caption></p>
+</dialog>
 <section class="section section--alt" aria-labelledby="duvidas-titulo">
   <div class="container">
     <div class="section-head">
