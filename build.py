@@ -135,8 +135,8 @@ def render_page(slug: str, preview: bool) -> str:
     <meta name="description" content="{description}">
     <link rel="canonical" href="{SITE_URL}{canonical_path}">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#100b17">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#f7fcfb">
+    <meta name="color-scheme" content="light">
     <meta property="og:site_name" content="Açaí Hacker Club">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:type" content="website">
