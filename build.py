@@ -1,67 +1,222 @@
 #!/usr/bin/env python3
-"""Gerador estático do Açaí Hacker Club.
-
-Uso:
-  python3 build.py            -> dist/ (produção, links limpos)
-  python3 build.py --preview  -> preview/ (links relativos com index.html)
-"""
+"""Gera o site multipágina do Açaí Hacker Club a partir de site_pages/."""
 import pathlib
+import re
 import shutil
 import sys
 
-from generator.builders import build_all_pages
-from generator.config import DOMAIN, ROOT, SITE_URL, UPDATED_ISO
+ROOT = pathlib.Path(__file__).resolve().parent
+DOMAIN = "ahc.net.br"
+SITE_URL = f"https://{DOMAIN}"
+UPDATED_ISO = "2026-12-07"
+
+PAGES = {
+    "": ("home", "Açaí Hacker Club", "Comunidade independente de cultura hacker, eletrônica e projetos maker em Belém, Pará."),
+    "manifesto": ("manifesto", "Manifesto", "Os princípios, a cultura e a visão que orientam o Açaí Hacker Club."),
+    "equipamentos": ("equipamentos", "Equipamentos", "A proposta de equipamentos e espaços compartilhados do Açaí Hacker Club."),
+    "metodologia": ("metodologia", "Metodologia", "Como aprendemos: curiosidade, investigação, prototipagem e conhecimento compartilhado."),
+    "projetos": ("projetos", "Projetos", "Propostas de eletrônica, sistemas embarcados, MicroPython, Arduino e IoT para construir em comunidade."),
+    "participar": ("participar", "Participe", "Registre seu interesse e ajude a construir a comunidade Açaí Hacker Club."),
+    "sobre": ("sobre", "Sobre o projeto", "Conheça a iniciativa independente e o momento atual do Açaí Hacker Club."),
+    "roadmap": ("roadmap", "Roadmap", "As etapas propostas para a formação da comunidade e de um laboratório coletivo."),
+    "conduta": ("conduta", "Código de conduta", "Princípios de convivência, ética hacker e segurança do Açaí Hacker Club."),
+    "privacidade": ("privacidade", "Política de privacidade", "Como tratamos os dados pessoais enviados ao Açaí Hacker Club."),
+}
+NAV = (
+    ("", "Início"),
+    ("manifesto", "Manifesto"),
+    ("equipamentos", "Equipamentos"),
+    ("metodologia", "Metodologia"),
+    ("projetos", "Projetos"),
+    ("participar", "Participe"),
+)
+ROUTES = {
+    "manifesto-completo": "manifesto",
+    "manifesto": "manifesto",
+    "principios": "metodologia",
+    "laboratorios": "equipamentos",
+    "projetos": "projetos",
+    "participe": "participar",
+    "parcerias": "participar",
+    "faq": "participar",
+    "roadmap": "roadmap",
+    "sobre": "sobre",
+    "codigo-de-conduta": "conduta",
+    "politica-de-privacidade": "privacidade",
+}
+STATIC_FILES = (
+    "index.css", "index.js", "favicon.ico", "favicon.svg",
+    "apple-touch-icon-180.png", "icon-192.png", "icon-512.png",
+    "site.webmanifest", "_headers",
+)
+STATIC_DIRS = ("fonts", "img")
 
 
-def _copy_tree(src: pathlib.Path, dst: pathlib.Path) -> None:
-    if not src.exists():
-        return
-    dst.mkdir(parents=True, exist_ok=True)
-    for item in src.iterdir():
-        target = dst / item.name
-        if item.is_dir():
-            _copy_tree(item, target)
-        else:
-            shutil.copy2(item, target)
+def route_href(target: str, current: str, preview: bool) -> str:
+    """Resolve uma rota estática nos modos de produção e preview local."""
+    if not preview:
+        return f"/{target}/" if target else "/"
+    prefix = "../" if current else ""
+    return f"{prefix}{target}/" if target else f"{prefix}index.html"
+
+
+def rewrite_fragment_links(fragment: str, current: str, preview: bool) -> str:
+    if preview:
+        def replace_absolute(match: re.Match[str]) -> str:
+            path = match.group(1).strip("/")
+            suffix = match.group(2) or ""
+            target = ROUTES.get(path, path)
+            if target not in PAGES:
+                return match.group(0)
+            return f'href="{route_href(target, current, preview)}{suffix}"'
+
+        fragment = re.sub(r'href="/([^"#]*)(#[^"]*)?"', replace_absolute, fragment)
+
+    def replace(match: re.Match[str]) -> str:
+        anchor = match.group(1)
+        path, separator, suffix = anchor.partition("#")
+        mapped_route = ROUTES.get(path) if path else ROUTES.get(suffix)
+        if not mapped_route and path.startswith("lab-"):
+            mapped_route = "projetos"
+        target = mapped_route or (path if separator else None)
+        if not target:
+            return match.group(0)
+        tail = f"#{suffix}" if separator else (f"#{path}" if mapped_route else "")
+        return f'href="{route_href(target, current, preview)}{tail}"'
+
+    return re.sub(r'href="#([^"]*)"', replace, fragment)
+
+
+def promote_first_heading(fragment: str) -> str:
+    """Use um H1 por documento quando o conteúdo veio da antiga página única."""
+    if re.search(r"<h1\b", fragment, re.I):
+        return fragment
+    fragment = re.sub(r"<h2\b", "<h1", fragment, count=1, flags=re.I)
+    return re.sub(r"</h2\s*>", "</h1>", fragment, count=1, flags=re.I)
+
+
+def render_page(slug: str, preview: bool) -> str:
+    source_name, title, description = PAGES[slug]
+    fragment = (ROOT / "site_pages" / f"{source_name}.html").read_text(encoding="utf-8")
+    if slug == "equipamentos":
+        fragment = (ROOT / "site_pages/equipamentos.html").read_text(encoding="utf-8") + (ROOT / "site_pages/equipamentos-labs.html").read_text(encoding="utf-8")
+    elif slug == "metodologia":
+        fragment = (ROOT / "site_pages/metodologia-intro.html").read_text(encoding="utf-8") + (ROOT / "site_pages/metodologia.html").read_text(encoding="utf-8")
+    if slug == "equipamentos":
+        def link_to_lab_projects(match: re.Match[str]) -> str:
+            tag = match.group(0)
+            lab = re.search(r'data-lab-filter="([^"]+)"', tag)
+            if lab:
+                tag = tag.replace('href="#projetos"', f'href="#lab-{lab.group(1)}"')
+            return tag
+
+        fragment = re.sub(r'<a\b[^>]*>', link_to_lab_projects, fragment)
+    fragment = promote_first_heading(fragment)
+    fragment = rewrite_fragment_links(fragment, slug, preview)
+
+    root = "../" if slug else ""
+    nav_links = "".join(
+        f'<a class="nav__link" href="{route_href(target, slug, preview)}"'
+        f'{" aria-current=\"page\"" if target == slug else ""}>{label}</a>'
+        for target, label in NAV
+    )
+    mobile_links = "".join(
+        f'<a href="{route_href(target, slug, preview)}"'
+        f'{" aria-current=\"page\"" if target == slug else ""}>{label}</a>'
+        for target, label in NAV
+    )
+    canonical_path = f"/{slug}/" if slug else "/"
+    return f'''<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title} | Açaí Hacker Club</title>
+    <meta name="description" content="{description}">
+    <link rel="canonical" href="{SITE_URL}{canonical_path}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#100b17">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:site_name" content="Açaí Hacker Club">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{title} | Açaí Hacker Club">
+    <meta property="og:description" content="{description}">
+    <meta property="og:url" content="{SITE_URL}{canonical_path}">
+    <meta property="og:image" content="{SITE_URL}/img/og-ahc.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="{root}favicon.ico" sizes="48x48">
+    <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{root}apple-touch-icon-180.png">
+    <link rel="manifest" href="{root}site.webmanifest">
+    <link rel="preload" href="{root}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{root}fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{root}index.css">
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="topbar"><div class="container topbar__in">
+      <span class="topbar__item">Comunidade independente em formação · Belém, Pará</span>
+      <span class="topbar__item status"><span class="status__dot" aria-hidden="true"></span>status: community_building</span>
+    </div></div>
+    <header class="header">
+      <div class="container header__in">
+        <a class="brand" href="{route_href('', slug, preview)}" aria-label="Açaí Hacker Club — página inicial"><img class="pixel" src="{root}img/emblema-64.webp" srcset="{root}img/emblema-64.webp 1x, {root}img/emblema-128.webp 2x" width="52" height="52" alt=""><span class="brand__name">Açaí <span>Hacker</span> Club</span></a>
+        <nav class="nav" aria-label="Navegação principal">{nav_links}</nav>
+        <a class="btn btn--primary btn--sm header__cta" href="{route_href('participar', slug, preview)}">Seja membro fundador</a>
+        <details class="mnav" data-mnav>
+          <summary aria-label="Abrir menu de navegação"><svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></summary>
+          <div class="mnav__panel">{mobile_links}<a class="btn btn--primary" href="{route_href('participar', slug, preview)}">Seja membro fundador</a></div>
+        </details>
+      </div>
+    </header>
+    <main id="conteudo" tabindex="-1">{fragment}</main>
+    <footer class="footer"><div class="container">
+      <div class="footer__grid">
+        <div><a class="brand" href="{route_href('', slug, preview)}"><img class="pixel" src="{root}img/emblema-64.webp" width="44" height="44" alt=""><span class="brand__name">Açaí <span>Hacker</span> Club</span></a><p class="footer__tag mt-4">Cultivando a curiosidade, construindo o futuro.</p><p>Belém, Pará, Amazônia brasileira.</p></div>
+        <nav aria-label="Explore o projeto"><h2>Explore</h2><ul class="footer__links">{''.join(f'<li><a href="{route_href(target, slug, preview)}">{label}</a></li>' for target, label in NAV[1:])}<li><a href="{route_href("roadmap", slug, preview)}">Roadmap</a></li></ul></nav>
+        <nav aria-label="Transparência e convivência"><h2>Comunidade</h2><ul class="footer__links"><li><a href="{route_href("sobre", slug, preview)}">Sobre o projeto</a></li><li><a href="{route_href("conduta", slug, preview)}">Código de conduta</a></li><li><a href="{route_href("privacidade", slug, preview)}">Política de privacidade</a></li></ul></nav>
+      </div>
+      <div class="footer__bottom"><span>© 2026 Açaí Hacker Club. Iniciativa independente em formação.</span><span>Feito em Belém, no Pará.</span></div>
+    </div></footer>
+    <a class="to-top" href="#top" aria-label="Voltar ao topo" data-to-top><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a>
+    <script src="{root}index.js" defer></script>
+  </body>
+</html>
+'''
 
 
 def build_site(out_dir: pathlib.Path | None = None, preview: bool = False) -> pathlib.Path:
     target = out_dir or (ROOT / ("preview" if preview else "dist"))
     if target.exists():
-        for child in target.iterdir():
-            if child.is_dir():
-                shutil.rmtree(child)
-            else:
-                child.unlink()
-    else:
-        target.mkdir(parents=True, exist_ok=True)
+        shutil.rmtree(target)
+    target.mkdir(parents=True)
+    for name in STATIC_FILES:
+        shutil.copy2(ROOT / name, target / name)
+    for name in STATIC_DIRS:
+        shutil.copytree(ROOT / name, target / name)
 
-    # Copia ativos estáticos (parts/, brand/)
-    assets_dir = target / "assets"
-    _copy_tree(ROOT / "parts", assets_dir)
-    _copy_tree(ROOT / "brand" / "emblems", assets_dir / "emblems")
-    _copy_tree(ROOT / "brand" / "illustrations", assets_dir / "illustrations")
-    _copy_tree(ROOT / "brand" / "favicon", target)
+    for slug in PAGES:
+        page = render_page(slug, preview)
+        if slug:
+            page_dir = target / slug
+            page_dir.mkdir(parents=True)
+            (page_dir / "index.html").write_text(page, encoding="utf-8")
+        else:
+            (target / "index.html").write_text(page, encoding="utf-8")
 
-    # Gera páginas HTML e coleta rotas indexáveis
-    urls = build_all_pages(target, preview=preview)
-
-    # Arquivos de infraestrutura GitHub Pages e SEO
+    shutil.copy2(target / "index.html", target / "404.html")
     (target / "CNAME").write_text(f"{DOMAIN}\n", encoding="utf-8")
     (target / ".nojekyll").write_text("", encoding="utf-8")
-    (target / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n",
-        encoding="utf-8",
-    )
-    sitemap_entries = "\n".join(
-        f"  <url><loc>{SITE_URL}{u}</loc><lastmod>{UPDATED_ISO}</lastmod></url>"
-        for u in sorted(set(urls))
+    (target / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    urls = "\n".join(
+        f"  <url><loc>{SITE_URL}{'/' + slug + '/' if slug else '/'}</loc><lastmod>{UPDATED_ISO}</lastmod></url>"
+        for slug in PAGES
     )
     (target / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"{sitemap_entries}\n"
-        "</urlset>\n",
+        f"{urls}\n</urlset>\n",
         encoding="utf-8",
     )
     return target

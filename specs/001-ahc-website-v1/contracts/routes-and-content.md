@@ -1,6 +1,6 @@
 # Contrato de Rotas Públicas e Estrutura de Páginas
 
-**Feature**: `001-ahc-website-v1` | **Domínio**: `https://acaihackerclub.com.br/`
+**Feature**: `001-ahc-website-v1` | **Domínio**: `https://ahc.net.br/`
 
 ## 1. Rotas Públicas Obrigatórias
 

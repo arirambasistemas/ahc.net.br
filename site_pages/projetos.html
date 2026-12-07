@@ -1,0 +1,460 @@
+<section class="section" id="projetos" aria-labelledby="projetos-titulo">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow"><span class="eyebrow__n">07 //</span> Projetos</span>
+            <h2 id="projetos-titulo">Propostas de projetos para construir juntos</h2>
+            <p>Dezoito ideias, do primeiro LED às redes de sensores. Todas estão em fase de proposta: ainda não há projetos concluídos, repositórios ou métricas.</p>
+          </div>
+          <span class="sr-only" id="lab-eletronica-lab">Projetos de Eletrônica Lab</span><span class="sr-only" id="lab-esp-lab">Projetos de ESP Lab</span><span class="sr-only" id="lab-micropython-lab">Projetos de MicroPython Lab</span><span class="sr-only" id="lab-arduino-lab">Projetos de Arduino Lab</span><span class="sr-only" id="lab-iot-lab">Projetos de IoT Lab</span><span class="sr-only" id="lab-rehack-lab">Projetos de ReHack Lab</span>
+          <div class="tabs" role="group" aria-label="Filtrar projetos por nível de dificuldade" data-filter-group>
+            <button type="button" class="tab" data-filter="todos" aria-pressed="true">Todos</button><button type="button" class="tab" data-filter="iniciante" aria-pressed="false">Iniciantes</button><button type="button" class="tab" data-filter="intermediario" aria-pressed="false">Intermediários</button><button type="button" class="tab" data-filter="avancado" aria-pressed="false">Avançados</button>
+          </div>
+          <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+          <p class="lab-filter" data-lab-chip hidden>Área: <strong data-lab-name></strong> <button type="button" class="lab-filter__clear" data-lab-clear>Mostrar todas</button></p>
+          <p class="projects-empty" data-projects-empty hidden>Ainda não há propostas de projeto cadastradas para esta área. Você pode sugerir ideias no formulário de membros fundadores.</p>
+          <div class="grid grid--3">
+            <article class="card card--static project" data-nivel="iniciante" data-lab="micropython-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 01</span><span class="badge badge--iniciante">Iniciante</span>
+              </div>
+              <h3>Primeiro LED com MicroPython</h3>
+              <p>O “olá, mundo” do hardware: acender e piscar um LED a partir do REPL de uma placa ESP32.</p>
+              <ul class="chips" aria-label="Tecnologias de Primeiro LED com MicroPython">
+                <li class="chip">MicroPython</li>
+                <li class="chip">ESP32</li>
+                <li class="chip">GPIO</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa ESP32 · LED · Resistor de 220 Ω · Protoboard · Jumpers</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Saída digital · Nível lógico · Resistor limitador · REPL · Laços de repetição</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="iniciante" data-lab="arduino-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 02</span><span class="badge badge--iniciante">Iniciante</span>
+              </div>
+              <h3>Semáforo inteligente</h3>
+              <p>Um semáforo de três cores com botão de pedestre, controlado por uma máquina de estados.</p>
+              <ul class="chips" aria-label="Tecnologias de Semáforo inteligente">
+                <li class="chip">Arduino</li>
+                <li class="chip">MicroPython</li>
+                <li class="chip">GPIO</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa Arduino ou ESP32 · 3 LEDs (verde, amarelo, vermelho) · Botão · Resistores · Protoboard</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Máquina de estados · Temporização sem bloqueio · Entrada digital · Debounce</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="iniciante" data-lab="esp-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 03</span><span class="badge badge--iniciante">Iniciante</span>
+              </div>
+              <h3>Estação de temperatura e umidade</h3>
+              <p>Leitura periódica de temperatura e umidade do ambiente, exibida no terminal e em um display opcional.</p>
+              <ul class="chips" aria-label="Tecnologias de Estação de temperatura e umidade">
+                <li class="chip">ESP32</li>
+                <li class="chip">MicroPython</li>
+                <li class="chip">I2C</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa ESP32 · Sensor de temperatura e umidade (DHT22 ou AHT20) · Display OLED (opcional)</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Leitura de sensores · Barramento I2C · Calibração · Conversão de unidades</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="iniciante" data-lab="esp-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 04</span><span class="badge badge--iniciante">Iniciante</span>
+              </div>
+              <h3>Display de informações com ESP32-C6</h3>
+              <p>Um pequeno painel que mostra hora e informações úteis obtidas pela rede Wi-Fi.</p>
+              <ul class="chips" aria-label="Tecnologias de Display de informações com ESP32-C6">
+                <li class="chip">ESP32-C6</li>
+                <li class="chip">MicroPython</li>
+                <li class="chip">I2C</li>
+                <li class="chip">SPI</li>
+                <li class="chip">Wi-Fi</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa ESP32-C6 · Display OLED I2C ou TFT SPI · Cabo USB</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>I2C e SPI · Desenho de texto em displays · Conexão Wi-Fi · Sincronização de hora</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="iniciante" data-lab="iot-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 05</span><span class="badge badge--iniciante">Iniciante</span>
+              </div>
+              <h3>Botão físico conectado a uma API</h3>
+              <p>Um botão de verdade que dispara uma requisição HTTP quando é pressionado.</p>
+              <ul class="chips" aria-label="Tecnologias de Botão físico conectado a uma API">
+                <li class="chip">ESP32</li>
+                <li class="chip">MicroPython</li>
+                <li class="chip">HTTP</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa ESP32 · Botão · Protoboard · Jumpers</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Requisições HTTP · JSON · Interrupções · Debounce · Cuidado com credenciais</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="iniciante" data-lab="eletronica-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 06</span><span class="badge badge--iniciante">Iniciante</span>
+              </div>
+              <h3>Monitor de luminosidade</h3>
+              <p>Medir a luz do ambiente e reagir a ela, acendendo uma luz quando escurece.</p>
+              <ul class="chips" aria-label="Tecnologias de Monitor de luminosidade">
+                <li class="chip">ESP32</li>
+                <li class="chip">MicroPython</li>
+                <li class="chip">ADC</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa ESP32 · LDR e resistor (divisor de tensão) ou sensor BH1750 · LED</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Conversor analógico-digital · Divisor de tensão · Limiares com histerese</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="intermediario" data-lab="iot-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 07</span><span class="badge badge--intermediario">Intermediário</span>
+              </div>
+              <h3>Monitoramento inteligente de plantas</h3>
+              <p>Acompanhar a umidade do solo de uma planta e enviar os dados periodicamente.</p>
+              <ul class="chips" aria-label="Tecnologias de Monitoramento inteligente de plantas">
+                <li class="chip">ESP32</li>
+                <li class="chip">MicroPython</li>
+                <li class="chip">MQTT</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa ESP32 · Sensor capacitivo de umidade do solo · Fonte ou bateria</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Calibração de sensor · Deep sleep e economia de energia · Publicação via MQTT</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="intermediario" data-lab="esp-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 08</span><span class="badge badge--intermediario">Intermediário</span>
+              </div>
+              <h3>Estação meteorológica conectada</h3>
+              <p>Medição de temperatura, pressão, umidade e chuva, com envio dos dados pela rede.</p>
+              <ul class="chips" aria-label="Tecnologias de Estação meteorológica conectada">
+                <li class="chip">ESP32</li>
+                <li class="chip">MicroPython</li>
+                <li class="chip">I2C</li>
+                <li class="chip">MQTT</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa ESP32 · Sensor BME280 · Pluviômetro de báscula (reed switch) · Abrigo ventilado</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Contagem de pulsos · Agregação de medições · Abrigo e exposição dos sensores · MQTT ou HTTP</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="intermediario" data-lab="iot-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 09</span><span class="badge badge--intermediario">Intermediário</span>
+              </div>
+              <h3>Dashboard IoT com MQTT</h3>
+              <p>Um painel que recebe e exibe, em tempo real, as mensagens dos dispositivos da comunidade.</p>
+              <ul class="chips" aria-label="Tecnologias de Dashboard IoT com MQTT">
+                <li class="chip">MQTT</li>
+                <li class="chip">ESP32</li>
+                <li class="chip">Software livre</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Broker MQTT (por exemplo, Mosquitto) · Placa ESP32 · Painel (por exemplo, Node-RED ou Grafana)</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Publicar e assinar · Tópicos e QoS · Séries temporais · Visualização de dados</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="intermediario" data-lab="iot-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 10</span><span class="badge badge--intermediario">Intermediário</span>
+              </div>
+              <h3>Sistema de irrigação automatizado</h3>
+              <p>Irrigar uma horta ou vaso conforme a umidade do solo, com regras simples e seguras.</p>
+              <ul class="chips" aria-label="Tecnologias de Sistema de irrigação automatizado">
+                <li class="chip">ESP32</li>
+                <li class="chip">MicroPython</li>
+                <li class="chip">MQTT</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa ESP32 · Sensor de umidade do solo · Módulo relé ou MOSFET · Bomba de baixa tensão · Fonte adequada</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Acionamento de cargas · Fontes e isolamento · Falha segura (fail-safe) · Temporizadores</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="intermediario" data-lab="esp-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 11</span><span class="badge badge--intermediario">Intermediário</span>
+              </div>
+              <h3>Computador de bordo para bicicleta</h3>
+              <p>Velocidade, distância e tempo de pedal em um display pequeno, alimentado por bateria.</p>
+              <ul class="chips" aria-label="Tecnologias de Computador de bordo para bicicleta">
+                <li class="chip">ESP32</li>
+                <li class="chip">MicroPython</li>
+                <li class="chip">GPIO</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa ESP32 · Sensor Hall ou reed switch · Display · Bateria e carregador</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Contagem de pulsos · Cálculo de velocidade e distância · Gerenciamento de energia</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="intermediario" data-lab="iot-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 12</span><span class="badge badge--intermediario">Intermediário</span>
+              </div>
+              <h3>Monitor de qualidade do ar</h3>
+              <p>Medir partículas e CO₂ em ambientes e acompanhar a evolução ao longo do tempo.</p>
+              <ul class="chips" aria-label="Tecnologias de Monitor de qualidade do ar">
+                <li class="chip">ESP32</li>
+                <li class="chip">MicroPython</li>
+                <li class="chip">UART</li>
+                <li class="chip">I2C</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa ESP32 · Sensor de material particulado · Sensor de CO₂ · Display (opcional)</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Comunicação UART e I2C · Médias móveis · Índices de qualidade do ar · Limitações de sensores de baixo custo</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="avancado" data-lab="iot-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 13</span><span class="badge badge--avancado">Avançado</span>
+              </div>
+              <h3>Rede de sensores ambientais</h3>
+              <p>Vários nós de sensores operando em conjunto e enviando dados a um ponto central.</p>
+              <ul class="chips" aria-label="Tecnologias de Rede de sensores ambientais">
+                <li class="chip">ESP32</li>
+                <li class="chip">ESP-NOW</li>
+                <li class="chip">MQTT</li>
+                <li class="chip">Wi-Fi</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Vários nós ESP32 · Sensores ambientais · Um nó coletor · Alimentação por bateria ou solar</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Topologia de rede · Sincronização de tempo · Orçamento de energia · Tolerância a falhas</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="avancado" data-lab="iot-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 14</span><span class="badge badge--avancado">Avançado</span>
+              </div>
+              <h3>Gateway IoT com LoRa</h3>
+              <p>Um gateway que recebe dados de nós de longo alcance e os encaminha para a internet.</p>
+              <ul class="chips" aria-label="Tecnologias de Gateway IoT com LoRa">
+                <li class="chip">LoRa</li>
+                <li class="chip">ESP32</li>
+                <li class="chip">SPI</li>
+                <li class="chip">MQTT</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa ESP32 · Módulo LoRa · Antena adequada à faixa · Nós remotos</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Modulação LoRa · Orçamento de enlace · Regulamentação de radiofrequência · Protocolos de enlace</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="avancado" data-lab="iot-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 15</span><span class="badge badge--avancado">Avançado</span>
+              </div>
+              <h3>Plataforma comunitária de telemetria</h3>
+              <p>Uma plataforma aberta para que membros publiquem e consultem dados de seus dispositivos.</p>
+              <ul class="chips" aria-label="Tecnologias de Plataforma comunitária de telemetria">
+                <li class="chip">MQTT</li>
+                <li class="chip">HTTP</li>
+                <li class="chip">Software livre</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Servidor · Broker MQTT · Banco de dados de séries temporais · Painéis</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Arquitetura de sistemas · Autenticação de dispositivos · Dados abertos · Retenção e privacidade de dados</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="avancado" data-lab="iot-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 16</span><span class="badge badge--avancado">Avançado</span>
+              </div>
+              <h3>Automação residencial com Matter</h3>
+              <p>Explorar o padrão Matter para integrar dispositivos de automação residencial.</p>
+              <ul class="chips" aria-label="Tecnologias de Automação residencial com Matter">
+                <li class="chip">Matter</li>
+                <li class="chip">Thread</li>
+                <li class="chip">ESP32-C6</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa compatível (por exemplo, ESP32-C6) · Controlador compatível com Matter · Sensores e atuadores</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Padrões de interoperabilidade · Comissionamento de dispositivos · Thread e Wi-Fi</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="avancado" data-lab="eletronica-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 17</span><span class="badge badge--avancado">Avançado</span>
+              </div>
+              <h3>Sistema de monitoramento energético</h3>
+              <p>Medir o consumo de energia de equipamentos para entender hábitos e desperdícios.</p>
+              <ul class="chips" aria-label="Tecnologias de Sistema de monitoramento energético">
+                <li class="chip">ESP32</li>
+                <li class="chip">ADC</li>
+                <li class="chip">MQTT</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Placa ESP32 · Sensor de corrente não invasivo · Circuitos de condicionamento de sinal · Caixa isolante</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Medição de corrente alternada · Condicionamento de sinal · Isolamento e segurança elétrica · Cálculo de potência</dd>
+                </dl>
+                <p class="project__warn"><strong>Atenção:</strong> Envolve a rede elétrica. Exige sensores isolados e supervisão de pessoa habilitada.</p>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+            <article class="card card--static project" data-nivel="avancado" data-lab="esp-lab">
+              <div class="project__top">
+                <span class="card__num">PROJ 18</span><span class="badge badge--avancado">Avançado</span>
+              </div>
+              <h3>Laboratório de comunicação entre dispositivos</h3>
+              <p>Comparar, na prática, formas de comunicação entre microcontroladores: fios, rádio e rede.</p>
+              <ul class="chips" aria-label="Tecnologias de Laboratório de comunicação entre dispositivos">
+                <li class="chip">UART</li>
+                <li class="chip">I2C</li>
+                <li class="chip">SPI</li>
+                <li class="chip">BLE</li>
+                <li class="chip">ESP-NOW</li>
+                <li class="chip">LoRa</li>
+              </ul>
+              <details>
+                <summary>Componentes e conceitos</summary>
+                <dl>
+                  <dt>Componentes principais</dt>
+                  <dd>Várias placas compatíveis · Analisador lógico · Osciloscópio (opcional)</dd>
+                  <dt>Conceitos aprendidos</dt>
+                  <dd>Latência e vazão · Alcance e consumo · Análise de protocolos · Escolha do meio de comunicação</dd>
+                </dl>
+              </details>
+              <div class="project__foot">
+                <span class="badge badge--status">Status: Proposta de projeto</span><span>Documentação ainda não publicada</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>

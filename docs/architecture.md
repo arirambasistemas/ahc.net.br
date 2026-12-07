@@ -1,6 +1,6 @@
 # Arquitetura do Site — Açaí Hacker Club
 
-O site institucional do **Açaí Hacker Club** (`https://acaihackerclub.com.br/`) é gerado de forma estática por Python 3 sem dependências externas.
+O site institucional do **Açaí Hacker Club** (`https://ahc.net.br/`) é gerado de forma estática por Python 3 sem dependências externas.
 
 ## Camadas
 

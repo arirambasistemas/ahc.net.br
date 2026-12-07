@@ -12,7 +12,7 @@
 
 ### User Story 1 - Substituir Emblemas e Logos Prototipados pela Identidade Visual Oficial (Priority: P1)
 
-Um visitante acessa qualquer página do Açaí Hacker Club (`https://acaihackerclub.com.br/`) e visualiza imediatamente a identidade visual oficial — o emblema detalhado no Hero, a logo horizontal oficial no cabeçalho e o emblema simplificado no rodapé — no lugar dos desenhos prototipados na primeira etapa.
+Um visitante acessa qualquer página do Açaí Hacker Club (`https://ahc.net.br/`) e visualiza imediatamente a identidade visual oficial — o emblema detalhado no Hero, a logo horizontal oficial no cabeçalho e o emblema simplificado no rodapé — no lugar dos desenhos prototipados na primeira etapa.
 
 **Why this priority**: A marca oficial é o elemento central de reconhecimento institucional; manter protótipos visuais compromete a autenticidade do lançamento.
 

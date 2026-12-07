@@ -56,7 +56,7 @@ class TestSchemas(unittest.TestCase):
             "updated_at": "2026-12-06",
             "cover": "assets/illustrations/belem-sunset.svg",
             "cover_alt": "Belém ao pôr do sol",
-            "references": ["https://acaihackerclub.com.br/manifesto/"],
+            "references": ["https://ahc.net.br/manifesto/"],
             "content_file": "content/articles/nascimento-acai-hacker-club.html",
         }
         self.assertEqual(validate_article_record(article)["slug"], "nascimento-acai-hacker-club")

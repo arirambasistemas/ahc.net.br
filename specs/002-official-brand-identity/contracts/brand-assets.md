@@ -11,7 +11,7 @@ Toda página HTML gerada deve referenciar:
 - `<link rel="alternate icon" href=".../favicon.ico">`
 - `<link rel="apple-touch-icon" sizes="180x180" href=".../apple-touch-icon-180.png">`
 - `<link rel="manifest" href=".../site.webmanifest">`
-- `<meta property="og:image" content="https://acaihackerclub.com.br/assets/emblems/ahc-social-1024.png">`
+- `<meta property="og:image" content="https://ahc.net.br/assets/emblems/ahc-social-1024.png">`
 
 ## 2. Manifesto Web (`brand/favicon/site.webmanifest`)
 

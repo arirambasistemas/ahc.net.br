@@ -29,8 +29,8 @@ class TestUS5DiaryAndInstitutional(unittest.TestCase):
             self.assertIn("Mantenedores", home)
 
             sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-            self.assertIn("https://acaihackerclub.com.br/diario/", sitemap)
-            self.assertIn("https://acaihackerclub.com.br/roadmap/", sitemap)
+            self.assertIn("https://ahc.net.br/diario/", sitemap)
+            self.assertIn("https://ahc.net.br/roadmap/", sitemap)
 
 
 if __name__ == "__main__":

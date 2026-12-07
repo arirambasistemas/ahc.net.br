@@ -48,6 +48,6 @@
 - **Decisão**:
   - **Testes unitários e de contrato** com `unittest` (stdlib Python): validação de esquemas JSON, estados permitidos, ausência de placeholders, regras de veracidade e geração de rotas.
   - **Verificador estático pós-build** (`tools/check.py`): conferência de todos os links internos, âncoras, `title`, `meta description`, `canonical`, `alt` em imagens, presença de `sitemap.xml`/`robots.txt`/`404.html` e detecção de termos proibidos (ex.: promessas financeiras na v1).
-  - **Deploy**: GitHub Actions (`.github/workflows/deploy.yml`) executando build, testes, `tools/check.py dist` e publicação no GitHub Pages com `CNAME` (`acaihackerclub.com.br`) e `.nojekyll`.
+  - **Deploy**: GitHub Actions (`.github/workflows/deploy.yml`) executando build, testes, `tools/check.py dist` e publicação no GitHub Pages com `CNAME` (`ahc.net.br`) e `.nojekyll`.
 - **Alternativas consideradas**:
   - *Suite Playwright/Node separada*: Pode ser adicionada opcionalmente no futuro, mas manter o núcleo de testes em Python stdlib garante execução rápida e determinística em qualquer ambiente com Python 3.

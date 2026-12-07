@@ -3,15 +3,15 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-SITE_URL = "https://acaihackerclub.com.br"
-DOMAIN = "acaihackerclub.com.br"
+SITE_URL = "https://ahc.net.br"
+DOMAIN = "ahc.net.br"
 SITE_NAME = "Açaí Hacker Club"
 SIGLA = "AHC"
 SLOGAN = "Cultivando a curiosidade, construindo o futuro."
 SIGNATURE = "Do Pará para o mundo."
 ORIGIN = "Belém, Pará, Amazônia brasileira."
 STATUS_TEXT = "COMUNIDADE EM FORMAÇÃO"
-CONTACT_EMAIL = "contato@acaihackerclub.com.br"
+CONTACT_EMAIL = "contato@ahc.net.br"
 UPDATED_ISO = "2026-12-06"
 UPDATED_TXT = "6 de dezembro de 2026"
 

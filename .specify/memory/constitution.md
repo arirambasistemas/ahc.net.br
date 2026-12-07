@@ -4,7 +4,7 @@
 
 - **Nome**: Açaí Hacker Club
 - **Sigla**: AHC
-- **Domínio**: https://acaihackerclub.com.br/
+- **Domínio**: https://ahc.net.br/
 - **Origem**: Belém, Pará, Amazônia brasileira
 - **Natureza**: Plataforma institucional, educacional e comunitária
 - **Slogan**: Cultivando a curiosidade, construindo o futuro.

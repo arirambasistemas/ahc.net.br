@@ -21,7 +21,7 @@ description: "Lista de tarefas ordenada por dependências para implementação d
 **Purpose**: Inicialização da estrutura modular do repositório e documentação de decisão arquitetural.
 
 - [X] T001 Criar estrutura de diretórios `generator/`, `data/`, `content/pages/`, `content/projects/`, `content/articles/`, `parts/`, `brand/emblems/`, `brand/favicon/`, `brand/illustrations/`, `brand/icons/`, `tools/`, `tests/` e `docs/adr/` na raiz do repositório
-- [X] T002 [P] Criar `.gitignore` (ignorando `dist/`, `preview/`, `__pycache__/`, `.DS_Store`) e `CNAME` com `acaihackerclub.com.br` na raiz do repositório
+- [X] T002 [P] Criar `.gitignore` (ignorando `dist/`, `preview/`, `__pycache__/`, `.DS_Store`) e `CNAME` com `ahc.net.br` na raiz do repositório
 - [X] T003 [P] Registrar ADR inicial do gerador estático em Python 3 stdlib em `docs/adr/0001-static-generator-python.md`
 
 ---

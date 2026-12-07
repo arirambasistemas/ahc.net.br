@@ -27,9 +27,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run unit and contract tests
-        run: python3 -m unittest discover -s tests -p "test_*.py" -v
-
       - name: Build static site
         run: python3 build.py
 

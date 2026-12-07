@@ -6,7 +6,7 @@
 
 ## Summary
 
-Construir a primeira versão do site institucional, educacional e comunitário do **Açaí Hacker Club (AHC)** (`https://acaihackerclub.com.br/`) com identidade **Amazonian Retrofuturism** em pixel art, utilizando um gerador estático próprio em **Python 3 (apenas biblioteca padrão, zero dependências externas)**, **HTML5 semântico**, **CSS moderno** com Design System centralizado, **JavaScript vanilla** mínimo (para o simulador **AHC Hardware Lab**, filtros do catálogo/diário e formulário de membros fundadores) e **SVG** vetorial pixel-aligned.
+Construir a primeira versão do site institucional, educacional e comunitário do **Açaí Hacker Club (AHC)** (`https://ahc.net.br/`) com identidade **Amazonian Retrofuturism** em pixel art, utilizando um gerador estático próprio em **Python 3 (apenas biblioteca padrão, zero dependências externas)**, **HTML5 semântico**, **CSS moderno** com Design System centralizado, **JavaScript vanilla** mínimo (para o simulador **AHC Hardware Lab**, filtros do catálogo/diário e formulário de membros fundadores) e **SVG** vetorial pixel-aligned.
 
 ## Technical Context
 
@@ -116,7 +116,7 @@ ahc.net.br/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml           # CI/CD: unittest + build.py + check.py + GitHub Pages
-├── CNAME                        # acaihackerclub.com.br
+├── CNAME                        # ahc.net.br
 └── README.md                    # Documentação de execução, testes e deploy
 ```
 

@@ -12,7 +12,7 @@
 
 ### User Story 1 - Conhecer o Açaí Hacker Club e sua Identidade Amazônica (Priority: P1)
 
-Um visitante interessado em tecnologia, eletrônica ou cultura maker acessa a página inicial do Açaí Hacker Club (`https://acaihackerclub.com.br/`) para entender o que é a comunidade, sua origem em Belém (Pará), seu propósito educacional e seu estágio atual de formação.
+Um visitante interessado em tecnologia, eletrônica ou cultura maker acessa a página inicial do Açaí Hacker Club (`https://ahc.net.br/`) para entender o que é a comunidade, sua origem em Belém (Pará), seu propósito educacional e seu estágio atual de formação.
 
 **Why this priority**: É o ponto de entrada principal da plataforma; estabelece a identidade *Amazonian Retrofuturism*, comunica o manifesto com veracidade sobre a fase atual da comunidade e direciona o visitante para as demais jornadas.
 
@@ -132,5 +132,5 @@ Um visitante explora o **Diário de Laboratório**, as possibilidades de **Tecno
 
 - **Ativos visuais de referência**: A imagem original do emblema AHC em pixel art e o catálogo de projetos ESP32-C6 mencionados como referências serão fornecidos pelo responsável do projeto ou gerados/adaptados conforme as diretrizes da marca antes da implementação final dos ativos.
 - **Integração do formulário de Membros Fundadores**: Como ainda não há serviço de backend definido no repositório, o planejamento técnico (`/speckit-plan`) definirá o provedor/endpoint real de recebimento ou registrará formalmente a pendência sem simular sucesso no envio.
-- **Domínio e repositório**: O domínio de produção é `https://acaihackerclub.com.br/`; o nome do diretório local (`ahc.net.br`) será tratado no planejamento de deploy conforme decisão do mantenedor.
+- **Domínio e repositório**: O domínio de produção é `https://ahc.net.br/`; o nome do diretório local (`ahc.net.br`) será tratado no planejamento de deploy conforme decisão do mantenedor.
 - **Conteúdo inicial real**: Artigos do Diário de Laboratório e projetos do catálogo serão publicados apenas com conteúdos reais validados, mantendo estrutura pronta para expansão até 30 projetos (10 por nível).
